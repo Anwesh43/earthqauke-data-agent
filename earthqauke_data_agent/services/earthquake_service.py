@@ -10,7 +10,7 @@ class EarthQuakeService:
         self.client = BasicHTTPClient(os.environ["EARTHQUAKE_API_URL"])
     
     def getEarthquakesInfo(self, startDate : str, endDate: str, minMagnitude : float):
-        data = self.cleint.getCall(f"event/1/query?format=geojson&starttime={startDate}&endtime={endDate}&minmagnitude={minMagnitude}")
+        data = self.client.getCall(f"event/1/query?format=geojson&starttime={startDate}&endtime={endDate}&minmagnitude={minMagnitude}")
         if not("metadata" in data and "features" in data):
             return {
                 "status": "error",
